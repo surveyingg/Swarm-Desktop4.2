@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarm AI Agent — نسخه ویندوز v4.2</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- SCREEN A: WELCOME & INITIAL ACTIVATION (Hidden once configured) -->
+    <section id="view-onboarding" class="onb-screen hidden">
+        <div class="onb-box">
+            <div class="row-between" style="margin-bottom:14px;">
+                <div>
+                    <h1>⚡ Swarm AI Agent</h1>
+                    <div class="muted">ایجنت خودمختار پروژه‌محور ویندوز • نسخه ۴.۲ (چک‌پوینت دائمی + حافظه کم‌توکن)</div>
+                </div>
+                <button id="btn-onb-theme" class="btn-outline btn-sm">☀️/🌙</button>
+            </div>
+
+            <div class="card card-accent">
+                <h3>🔑 خوش آمدید — فعال‌سازی اولیه ایجنت ویندوز</h3>
+                <p style="margin:8px 0 10px;">برای دریافت کلید خصوصی و فعال‌سازی ایجنت، جهت تماس با پشتیبانی با شماره <strong>+989125123036</strong> تماس بگیرید.</p>
+                <div class="row">
+                    <a href="tel:+989125123036" class="btn btn-green">📞 تماس با پشتیبانی (+989125123036)</a>
+                    <button type="button" id="btn-copy-support" class="btn-outline btn-sm">📋 کپی شماره</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="row-between" style="margin-bottom:10px;">
+                    <strong>ورود کلیدهای فعال‌سازی</strong>
+                    <label class="btn-outline btn-sm" style="cursor:pointer;">ورود config.json
+                        <input type="file" id="inp-onb-cfg" accept=".json,application/json" style="display:none;">
+                    </label>
+                </div>
+                <form id="onb-form" class="stack">
+                    <label class="lbl">آدرس هاب (hub_url)</label>
+                    <input id="o-hub" dir="ltr" value="https://aia.zpir.ir/hub/api.php" required>
+                    <label class="lbl">شناسه یکتای این کامپیوتر (agent_uid)</label>
+                    <input id="o-uid" dir="ltr" placeholder="مثلاً: win-pc-1" required>
+                    <label class="lbl">کلید خصوصی ۶۴ کاراکتری دستگاه (secret_key)</label>
+                    <input id="o-sec" type="password" dir="ltr" placeholder="کلید دریافتی از پشتیبانی..." required>
+                    <label class="lbl">ارائه‌دهنده هوش مصنوعی اولیه (مدل‌های دیگر در تنظیمات قابل افزودن است)</label>
+                    <select id="o-prov">
+                        <option value="gemini">Google Gemini</option>
+                        <option value="openai">OpenAI (ChatGPT)</option>
+                        <option value="anthropic">Anthropic (Claude)</option>
+                        <option value="openrouter">OpenRouter</option>
+                        <option value="deepseek">DeepSeek</option>
+                        <option value="groq">Groq</option>
+                        <option value="mistral">Mistral AI</option>
+                        <option value="xai">xAI (Grok)</option>
+                        <option value="ollama">Ollama (محلی)</option>
+                        <option value="jan">Jan (محلی)</option>
+                        <option value="custom">سفارشی (OpenAI-Compatible)</option>
+                    </select>
+                    <input id="o-apikey" type="password" dir="ltr" placeholder="کلید API مدل زبانی (برای مدل محلی خالی بماند)...">
+                    <button type="submit" class="btn btn-primary btn-full">✅ ذخیره تنظیمات و ورود به ایجنت</button>
+                </form>
+            </div>
+
+            <div class="copyright">ساخته شده توسط Mostafa Abbasi • © 2026 Mostafa Abbasi • تماس: +989125123036 • ایمیل: surveyigngg@gmail.com</div>
+        </div>
+    </section>
+
+    <!-- SCREEN B: MAIN 4-TAB WORKSPACE (Opens directly on Projects!) -->
+    <div id="view-main" class="shell hidden">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-ico">⚡</div>
+                <div>
+                    <div style="font-weight:800;font-size:15px;">Swarm AI Agent</div>
+                    <div class="muted" style="font-size:11px;">Windows v4.2 • دسترسی کامل</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="projects"><span>📁</span><span>پروژه‌های ایزوله</span></button>
+                <button class="nav-btn" data-tab="chat"><span>🎙️</span><span>مکالمه زنده</span></button>
+                <button class="nav-btn" data-tab="status"><span>⚡</span><span>وضعیت، ارتقا و لاگ</span></button>
+                <button class="nav-btn" data-tab="settings"><span>⚙️</span><span>تنظیمات و دسترسی‌ها</span></button>
+            </nav>
+
+            <div class="side-bottom">
+                <div id="side-svc-pill" class="pill-box">⚪ سرویس ۲۴ ساعته: متوقف</div>
+                <div id="side-admin-pill" class="muted" style="font-size:11px;margin:6px 0;">دسترسی: در حال بررسی...</div>
+                <div class="row">
+                    <button id="btn-side-start" class="btn btn-green btn-sm" style="flex:1;">▶ شروع</button>
+                    <button id="btn-side-stop" class="btn btn-red btn-sm" style="flex:1;">⏹ توقف</button>
+                </div>
+                <button id="btn-theme-toggle" class="btn-outline btn-sm btn-full" style="margin-top:8px;">☀️ / 🌙 تغییر پوسته</button>
+            </div>
+        </aside>
+
+        <div class="main-col">
+            <header class="topbar">
+                <div>
+                    <h2 id="top-title" style="font-size:17px;">📁 پروژه‌های ایزوله</h2>
+                    <div id="top-sub" class="muted">پروژه فعال: عمومی | سرویس: متوقف</div>
+                </div>
+                <div class="row">
+                    <span id="top-telemetry" class="muted" style="font-size:12px;">—</span>
+                    <button id="btn-refresh" class="btn-outline btn-sm">↻ بروزرسانی</button>
+                </div>
+            </header>
+
+            <main class="content">
+                <section id="tab-projects" class="tab active">
+                    <div id="proj-banner" class="banner">⚪ پروژه فعال: عمومی (بدون پروژه)</div>
+
+                    <div class="two-col">
+                        <div class="card">
+                            <strong style="display:block;margin-bottom:8px;">➕ ساخت پروژه جدید (در Downloadsgent\نام_پروژه)</strong>
+                            <form id="proj-create-form" class="stack">
+                                <input id="p-name" placeholder="نام پروژه (مثلاً: پروژه_نقشه‌برداری_یزد)" required>
+                                <textarea id="p-desc" rows="2" placeholder="توضیح و یادآوری اولیه برای PROJECT_MEMORY.md"></textarea>
+                                <button type="submit" class="btn btn-green">ساخت پروژه + پوشه‌های input و output</button>
+                                <div class="row">
+                                    <button type="button" id="btn-scan-dl" class="btn-outline btn-sm" style="flex:1;">اسکن Downloadsgent</button>
+                                    <button type="button" id="btn-open-dl" class="btn-outline btn-sm" style="flex:1;">📂 باز کردن پوشه</button>
+                                    <button type="button" id="btn-proj-clear" class="btn-outline btn-sm">حالت عمومی</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <strong style="display:block;margin-bottom:8px;">⚡ اجرای دستور مستقیم فقط در پروژه فعال</strong>
+                            <textarea id="pcmd-text" rows="3" placeholder="دستور شما (فایل‌های input خوانده و خروجی در output ذخیره می‌شود)..."></textarea>
+                            <div id="proj-att-bar" class="chip hidden"></div>
+                            <div class="row" style="margin-top:8px;">
+                                <button id="btn-pcmd-run" class="btn btn-primary" style="flex:1;">▶ اجرا در بستر همین پروژه</button>
+                                <label class="btn-outline" style="cursor:pointer;">📎 ضمیمه
+                                    <input type="file" id="inp-proj-att" style="display:none;">
+                                </label>
+                                <button id="btn-proj-cam" class="btn-outline" title="عکس با وب‌کم و ذخیره در input">📷</button>
+                            </div>
+                            <div id="proj-ckpt-bar" class="chip hidden" style="margin-top:8px;border-color:var(--amber);"></div>
+                            <pre id="pcmd-out" class="output-box">نتیجه دستور پروژه اینجا نمایش داده می‌شود.</pre>
+                        </div>
+                    </div>
+
+                    <h3 style="margin:12px 0 8px;">📂 فهرست پروژه‌های ذخیره‌شده</h3>
+                    <div id="projects-grid" class="cards-grid"></div>
+                </section>
+
+                <section id="tab-chat" class="tab">
+                    <div class="chat-shell">
+                        <div class="row-between" style="margin-bottom:8px;">
+                            <strong id="chat-badge" style="color:var(--primary-l);">🎙️ مکالمه زنده • پروژه: عمومی</strong>
+                            <div class="row">
+                                <label class="chk"><input type="checkbox" id="chk-voice-reply" checked> 🔊 پخش صوتی فارسی</label>
+                                <label class="chk"><input type="checkbox" id="chk-cont-voice"> 🔄 پیوسته</label>
+                                <button id="btn-tts-test" class="btn-outline btn-sm">🔊 تست</button>
+                                <button id="btn-tts-stop" class="btn-outline btn-sm" style="color:var(--red);">⏹ سکوت</button>
+                                <button id="btn-chat-clear" class="btn-outline btn-sm">پاک‌سازی</button>
+                            </div>
+                        </div>
+
+                        <div id="chat-messages" class="chat-messages"></div>
+                        <div id="voice-status" class="muted" style="margin:6px 0 4px;">آماده گفتگو (متنی یا صوتی فارسی)</div>
+                        <div id="chat-att-bar" class="chip hidden"></div>
+
+                        <div class="row" style="margin-bottom:6px;">
+                            <button id="btn-speech-dictate" class="btn btn-primary btn-sm" style="flex:1;">🎙️ گفتار به متن (پیوسته)</button>
+                            <button id="btn-mic-record" class="btn btn-green btn-sm" style="flex:1;">🔴 ضبط صوت مستقیم میکروفون (دقیق)</button>
+                        </div>
+                        <div class="row">
+                            <label class="btn-outline" style="cursor:pointer;" title="ضمیمه فایل یا تصویر در پوشه input">📎
+                                <input type="file" id="inp-chat-att" style="display:none;">
+                            </label>
+                            <button id="btn-chat-cam" class="btn-outline" title="عکس گرفتن با وب‌کم و ذخیره در input">📷</button>
+                            <input id="chat-input" placeholder="پیام یا دستور کامپیوتری خود را بنویسید (Enter برای ارسال)..." style="flex:1;">
+                            <button id="btn-chat-send" class="btn btn-primary">ارسال</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-status" class="tab">
+                    <div class="two-col">
+                        <div class="card">
+                            <div class="row-between" style="margin-bottom:8px;">
+                                <strong id="st-badge">⚪ وضعیت سرویس: متوقف</strong>
+                                <span id="st-skills-cnt" class="badge">مهارت‌ها: 0</span>
+                            </div>
+                            <div id="st-detail" class="muted" style="margin-bottom:12px;">—</div>
+                            <div class="row">
+                                <button id="btn-st-start" class="btn btn-green" style="flex:1;">▶ شروع ایجنت ۲۴ ساعته</button>
+                                <button id="btn-st-stop" class="btn btn-red" style="flex:1;">⏹ توقف</button>
+                                <button id="btn-st-test" class="btn-outline">🔗 تست اتصال هاب</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="row-between" style="margin-bottom:8px;">
+                                <strong>🧬 خودارتقایی و پلاگین‌های فعال (skills/)</strong>
+                                <button id="btn-reload-skills" class="btn-outline btn-sm">↻ بازخوانی</button>
+                            </div>
+                            <div id="skills-list" class="muted">در حال بارگذاری...</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="row-between" style="margin-bottom:8px;">
+                            <strong>📜 لاگ زنده ایجنت ویندوز</strong>
+                            <button id="btn-clear-logs" class="btn-outline btn-sm">پاک کردن</button>
+                        </div>
+                        <pre id="logs-box" class="logs-box" dir="ltr">Ready.</pre>
+                    </div>
+                </section>
+
+                <section id="tab-settings" class="tab">
+                    <div class="two-col">
+                        <div class="card">
+                            <div class="row-between" style="margin-bottom:10px;">
+                                <strong>🔐 حساب، اجرا و دسترسی‌های کامل ویندوز</strong>
+                                <label class="btn-outline btn-sm" style="cursor:pointer;">ورود config.json
+                                    <input type="file" id="inp-set-cfg" accept=".json,application/json" style="display:none;">
+                                </label>
+                            </div>
+                            <div class="stack">
+                                <div class="row">
+                                    <button id="btn-theme-light" class="btn-outline btn-sm" style="flex:1;">☀️ حالت روز</button>
+                                    <button id="btn-theme-dark" class="btn-outline btn-sm" style="flex:1;">🌙 حالت شب</button>
+                                </div>
+                                <label class="lbl">آدرس هاب (hub_url)</label>
+                                <input id="s-hub" dir="ltr">
+                                <label class="lbl">شناسه یکتای این کامپیوتر (agent_uid)</label>
+                                <input id="s-uid" dir="ltr">
+                                <div id="s-sec-status" class="muted">کلید خصوصی: —</div>
+                                <input id="s-sec" type="password" dir="ltr" placeholder="برای تغییر کلید ۶۴ کاراکتری وارد کنید (خالی = حفظ فعلی)">
+                                <div class="row">
+                                    <input id="s-hub-proxy" dir="ltr" placeholder="پروکسی هاب (اختیاری)">
+                                    <input id="s-llm-proxy" dir="ltr" placeholder="پروکسی مدل زبانی (اختیاری)">
+                                </div>
+
+                                <hr class="div">
+                                <strong style="font-size:13px;">🔓 دسترسی‌های ایجنت روی ویندوز</strong>
+                                <label class="chk"><input type="checkbox" id="chk-allow-desktop" checked> کنترل کامل صفحه، ماوس، کیبورد و پنجره‌ها</label>
+                                <label class="chk"><input type="checkbox" id="chk-allow-install" checked> نصب و حذف نرم‌افزارها (winget / exe / msi)</label>
+                                <label class="chk"><input type="checkbox" id="chk-allow-power"> اجازه دستورات خاموش/ری‌استارت/خواب سیستم</label>
+                                <label class="chk"><input type="checkbox" id="chk-tray" checked> اجرا در پس‌زمینه کنار ساعت هنگام بستن پنجره</label>
+                                <label class="chk"><input type="checkbox" id="chk-startup"> اجرای خودکار ایجنت همراه با روشن شدن ویندوز</label>
+
+                                <div class="row">
+                                    <button id="btn-save-account" class="btn btn-primary" style="flex:1;">💾 ذخیره تنظیمات</button>
+                                    <button id="btn-relaunch-admin" class="btn btn-amber">🛡️ اجرا با دسترسی مدیر</button>
+                                </div>
+                                <div id="s-admin-info" class="muted"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <strong style="display:block;margin-bottom:8px;">🧠 مدل‌های زبانی (Gemini، OpenAI، Claude، DeepSeek، OpenRouter، Groq، Ollama، Jan...)</strong>
+                            <form id="llm-form" class="stack">
+                                <select id="llm-preset">
+                                    <option value="gemini">Google Gemini</option>
+                                    <option value="openai">OpenAI (ChatGPT)</option>
+                                    <option value="anthropic">Anthropic (Claude)</option>
+                                    <option value="openrouter">OpenRouter</option>
+                                    <option value="deepseek">DeepSeek</option>
+                                    <option value="groq">Groq</option>
+                                    <option value="mistral">Mistral AI</option>
+                                    <option value="xai">xAI (Grok)</option>
+                                    <option value="ollama">Ollama (محلی)</option>
+                                    <option value="jan">Jan (محلی)</option>
+                                    <option value="custom">سفارشی (OpenAI-Compatible)</option>
+                                </select>
+                                <input id="llm-model" dir="ltr" placeholder="نام مدل (مثلاً: gemini-3.5-flash-lite یا gpt-4o-mini)">
+                                <input id="llm-url" dir="ltr" placeholder="Base URL (برای Gemini خالی بماند)">
+                                <input id="llm-key" type="password" dir="ltr" placeholder="کلید API این ارائه‌دهنده (جداگانه بدون بازنویسی بقیه)...">
+                                <button type="submit" class="btn btn-green">➕ افزودن / به‌روزرسانی مدل زبانی</button>
+                            </form>
+                            <div id="llm-list" class="stack" style="margin-top:10px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <strong style="display:block;margin-bottom:4px;">🔌 کانکتورهای پرکاربرد (Telegram • Instagram • YouTube)</strong>
+                        <div id="conns-status" class="muted" style="margin-bottom:10px;">—</div>
+                        <div class="three-col">
+                            <div class="subcard stack">
+                                <strong>Telegram Bot API</strong>
+                                <input id="c-tg-tok" type="password" dir="ltr" placeholder="Bot Token (خالی = حفظ فعلی)">
+                                <input id="c-tg-chat" dir="ltr" placeholder="Chat ID پیش‌فرض">
+                                <button id="btn-save-tg" class="btn-outline btn-sm">ذخیره تلگرام</button>
+                            </div>
+                            <div class="subcard stack">
+                                <strong>Instagram Graph API</strong>
+                                <input id="c-ig-tok" type="password" dir="ltr" placeholder="Access Token (خالی = حفظ فعلی)">
+                                <input id="c-ig-uid" dir="ltr" placeholder="IG User ID بیزینسی">
+                                <button id="btn-save-ig" class="btn-outline btn-sm">ذخیره اینستاگرام</button>
+                            </div>
+                            <div class="subcard stack">
+                                <strong>YouTube Data API v3</strong>
+                                <input id="c-yt-key" type="password" dir="ltr" placeholder="API Key (خالی = حفظ فعلی)">
+                                <input id="c-yt-ch" dir="ltr" placeholder="Channel ID پیش‌فرض (اختیاری)">
+                                <button id="btn-save-yt" class="btn-outline btn-sm">ذخیره یوتیوب</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="copyright">ساخته شده توسط Mostafa Abbasi • © 2026 Mostafa Abbasi • تماس: +989125123036 • ایمیل: surveyigngg@gmail.com</div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal-bg" class="modal-bg hidden">
+        <div class="modal-card">
+            <div class="row-between" style="margin-bottom:10px;">
+                <strong id="modal-title">یادآوری پروژه</strong>
+                <button id="modal-close" class="btn-outline btn-sm">✕</button>
+            </div>
+            <textarea id="modal-editor" rows="12"></textarea>
+            <div class="row" style="margin-top:10px;">
+                <button id="modal-save" class="btn btn-primary">💾 ذخیره تغییرات</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "hub_url": "https://aia.zpir.ir/hub/api.php",
+  "site_api_url": "https://aia.zpir.ir/hub/site_api.php",
+  "agent_uid": "win-pc-1",
+  "secret_key": "PASTE_64_CHAR_SECRET_KEY_HERE",
+  "roles": [
+    "planner",
+    "executor",
+    "reviewer"
+  ],
+  "hub_proxy": "",
+  "llm_proxy": "",
+  "poll_idle_sec": 15,
+  "poll_busy_sec": 4,
+  "max_tool_steps": 30,
+  "command_timeout_sec": 120,
+  "allow_full_desktop_control": true,
+  "allow_software_install": true,
+  "allow_power_actions": false,
+  "minimize_to_tray": true,
+  "workspace_dir": "workspace",
+  "backup_dir": "backups",
+  "llm_providers": [
+    {
+      "name": "gemini-3.5-flash-lite",
+      "preset": "gemini",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-3.5-flash-lite",
+      "timeout_sec": 45
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "preset": "gemini",
+      "type": "gemini",
+      "enabled": true,
+      "api_key": "PASTE_GEMINI_API_KEY_HERE",
+      "model": "gemini-2.5-flash",
+      "timeout_sec": 60
+    },
+    {
+      "name": "jan-local",
+      "preset": "jan",
+      "type": "openai_compatible",
+      "enabled": false,
+      "api_key": "",
+      "base_url": "http://127.0.0.1:1337/v1",
+      "model": "Qwen3_8-2B-Q4_K_M",
+      "use_proxy": false,
+      "timeout_sec": 90
+    }
+  ],
+  "connectors": {}
+}
